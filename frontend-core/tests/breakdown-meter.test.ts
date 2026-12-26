@@ -15,6 +15,18 @@ describe('BreakdownMeter', () => {
     const html = renderMeter(false);
     expect(html).toContain('GitHub');
     expect(html).toContain('Not provided');
+    expect(html).toContain('aria-label="GitHub: Not provided"');
+    expect(html).not.toMatch(/out of 100|\/100|pts|width:/);
+  });
+
+  it('treats missing breakdown entries as not provided instead of 0/100', () => {
+    const html = renderToStaticMarkup(createElement(BreakdownMeter, {
+      label: 'LinkedIn',
+      value: undefined,
+    }));
+    expect(html).toContain('LinkedIn');
+    expect(html).toContain('Not provided');
+    expect(html).toContain('aria-label="LinkedIn: Not provided"');
     expect(html).not.toMatch(/out of 100|\/100|pts|width:/);
   });
 

@@ -7,9 +7,9 @@ interface BreakdownMeterProps {
 }
 
 export function BreakdownMeter({ label, value, maxPoints = 20 }: BreakdownMeterProps) {
-  if (value?.present === false) {
+  if (!value?.present) {
     return (
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className="flex items-center justify-between gap-3 text-sm" aria-label={`${label}: Not provided`}>
         <span className="font-medium text-stone-300">{label}</span>
         <span className="text-stone-400">Not provided</span>
       </div>
